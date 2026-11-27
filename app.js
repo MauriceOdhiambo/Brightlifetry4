@@ -187,8 +187,12 @@ window.BRIGHTLIFE_BUILD = 'BRIGHTLIFE-PORTAL-ONLY-2026-11-15';
             if (!sidebar || !main) return;
             if (workspaceIsMobile()) {
                 const willOpen = !sidebar.classList.contains('open');
+                // Remove stale inline transforms so the CSS open state can control the drawer.
+                sidebar.style.removeProperty('transform');
                 sidebar.classList.toggle('open', willOpen);
                 if (overlay) overlay.classList.toggle('show', willOpen);
+                const menuBtn = document.getElementById('mobileMenuToggle');
+                if (menuBtn) menuBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
                 return;
             }
             sidebar.classList.toggle('collapsed');
@@ -199,8 +203,12 @@ window.BRIGHTLIFE_BUILD = 'BRIGHTLIFE-PORTAL-ONLY-2026-11-15';
             const overlay = document.getElementById('sidebarOverlay');
             if (!sidebar) return;
             const willOpen = !sidebar.classList.contains('open');
+            // A previous layout pass may have left an !important inline transform behind.
+            sidebar.style.removeProperty('transform');
             sidebar.classList.toggle('open', willOpen);
             if (overlay) overlay.classList.toggle('show', willOpen);
+            const menuBtn = document.getElementById('mobileMenuToggle');
+            if (menuBtn) menuBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
         }
         window.addEventListener('resize', syncWorkspaceLayout);
         function ensureAuthenticatedWorkspaceNavigation() {
@@ -227,7 +235,8 @@ window.BRIGHTLIFE_BUILD = 'BRIGHTLIFE-PORTAL-ONLY-2026-11-15';
                 main.style.removeProperty('width');
                 main.style.removeProperty('max-width');
                 if (toggleBtn) toggleBtn.classList.remove('hidden');
-                if (!sidebar.classList.contains('open')) sidebar.style.setProperty('transform','translateX(-105%)','important');
+                // Do not force an inline transform: the responsive CSS owns drawer position.
+                sidebar.style.removeProperty('transform');
             } else {
                 sidebar.classList.remove('open');
                 sidebar.style.setProperty('transform','translateX(0)','important');
@@ -278,7 +287,7 @@ function navigateTo(page) {
             // backdrop can remain above the workspace and make the page look blurred.
             var navSidebar = document.getElementById('sidebar');
             var navOverlay = document.getElementById('sidebarOverlay');
-            if (navSidebar) navSidebar.classList.remove('open');
+            if (navSidebar) { navSidebar.classList.remove('open'); navSidebar.style.removeProperty('transform'); }
             if (navOverlay) { navOverlay.classList.remove('show'); navOverlay.style.display = ''; }
             var navMenuButton = document.getElementById('workspaceMobileMenuBtn');
             if (navMenuButton) navMenuButton.setAttribute('aria-expanded', 'false');
