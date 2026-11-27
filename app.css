@@ -4872,3 +4872,21 @@ input:focus,select:focus,textarea:focus{border-color:#176b75!important;outline:0
 #app.registration-mode .registration-welcome-panel,#app.registration-mode .registration-note{display:none!important}
 #app.registration-mode .registration-login-link{color:#176b75!important}
 @media(max-width:600px){#app.auth-container,#app.registration-mode{width:calc(100% - 24px)!important;margin:16px auto!important;padding:22px 18px!important;border-radius:12px!important}}
+
+/* Navigation drawer backdrop: dim the workspace gently without blur, and ensure it
+   never remains active after a menu selection. */
+body.workspace-active #sidebarOverlay,
+body.workspace-active .sidebar-overlay {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(15, 23, 42, .24) !important;
+}
+body.workspace-active #sidebarOverlay:not(.show),
+body.workspace-active .sidebar-overlay:not(.show) {
+  display: none !important;
+  pointer-events: none !important;
+}
+body.workspace-active #sidebarOverlay.show,
+body.workspace-active .sidebar-overlay.show {
+  pointer-events: auto !important;
+}

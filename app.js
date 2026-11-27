@@ -274,6 +274,14 @@ window.BRIGHTLIFE_BUILD = 'BRIGHTLIFE-PORTAL-ONLY-2026-11-15';
         }
 
 function navigateTo(page) {
+            // Navigation must dismiss the drawer/backdrop immediately; otherwise the
+            // backdrop can remain above the workspace and make the page look blurred.
+            var navSidebar = document.getElementById('sidebar');
+            var navOverlay = document.getElementById('sidebarOverlay');
+            if (navSidebar) navSidebar.classList.remove('open');
+            if (navOverlay) { navOverlay.classList.remove('show'); navOverlay.style.display = ''; }
+            var navMenuButton = document.getElementById('workspaceMobileMenuBtn');
+            if (navMenuButton) navMenuButton.setAttribute('aria-expanded', 'false');
             if (['home','projects','contacts','about','programs','approach','finance','membership','partner','contact','contentmanagement'].includes(page) || String(page).indexOf('project-') === 0 || page === 'trainings') { openMemberLogin(); return; }
             const securePages = ['dashboard','savings','loans','loanmanagement','guarantors','repayments','transactions','reports','profile','messages','settings','adminsettings','admin','members','alltransactions','executive','chat','rights'];
             if (securePages.indexOf(page) !== -1 && !getCanonicalMemberId()) {
